@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProyectoFinalDevOps.Api/ProyectoFinalDevOps.Api.csproj" />
+  <Project Path="ProyectoFinalDevOps.Tests/ProyectoFinalDevOps.Tests.csproj" />
+</Solution>
