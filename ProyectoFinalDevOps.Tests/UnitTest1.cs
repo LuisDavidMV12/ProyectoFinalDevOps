@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc.Testing;
+﻿using Microsoft.AspNetCore.Mvc.Testing;
 using System.Net;
 using Xunit;
 
@@ -8,7 +7,7 @@ namespace ProyectoFinalDevOps.Tests;
 public class UnitTest1
 {
     [Fact]
-    public async Task HomeEndpoint_ReturnsHelloWorld()
+    public async Task HomeEndpoint_ReturnsIndexHtml()
     {
         await using var factory = new WebApplicationFactory<Program>();
         var client = factory.CreateClient();
@@ -16,10 +15,11 @@ public class UnitTest1
         var response = await client.GetAsync("/");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
 
         var content = await response.Content.ReadAsStringAsync();
 
-        Assert.Contains("Hola Mundo", content);
+        Assert.Contains("<!DOCTYPE html>", content);
         Assert.Contains("Proyecto Final DevOps", content);
     }
 
